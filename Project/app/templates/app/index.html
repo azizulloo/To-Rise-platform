@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  To Rise - E-Learning Platform
+{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="hero-section d-flex justify-content-center align-items-center" id="section_1">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 col-12 mx-auto">
+            <h1 class="text-white text-center">Rise Above. Achieve More.</h1>
+            <h6 class="text-center">A unified ecosystem for students, parents, and mentors</h6>
+
+            <form method="get" class="custom-form mt-4 pt-2 mb-lg-0 mb-5" role="search">
+              <div class="input-group input-group-lg">
+                <span class="input-group-text bi-search" id="basic-addon1"></span>
+                <input name="keyword" type="search" class="form-control" id="keyword" placeholder="Design, Code, Marketing, Finance ..." aria-label="Search" value="{{ keyword }}" />
+                <button type="submit" class="form-control">Search</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% if search_performed %}
+      <section class="section-padding bg-light">
+        <div class="container">
+          <div class="row mb-4">
+            <div class="col-12">
+              <h2 class="mb-2">Search Results for "{{ keyword }}"</h2>
+              <p class="text-muted">Found {{ topics.count }} topics and {{ courses.count }} courses</p>
+            </div>
+          </div>
+
+          {% if topics %}
+            <div class="row mb-5">
+              <div class="col-12">
+                <h4 class="mb-3">Topics</h4>
+              </div>
+              {% for topic in topics %}
+                <div class="col-lg-4 col-md-6 col-12 mb-4">
+                  <div class="custom-block bg-white shadow-lg">
+                    <a href="#section_2">
+                      <div class="d-flex">
+                        <div>
+                          <h5 class="mb-2">{{ topic.title }}</h5>
+                          <p class="mb-0">{{ topic.description|truncatechars:100 }}</p>
+                        </div>
+                        <span class="badge bg-design rounded-pill ms-auto">{{ topic.count }}</span>
+                      </div>
+                      {% if topic.image %}
+                        <img src="{{ topic.image.url }}" class="custom-block-image img-fluid" alt="{{ topic.title }}" />
+                      {% endif %}
+                    </a>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if courses %}
+            <div class="row">
+              <div class="col-12">
+                <h4 class="mb-3">Courses</h4>
+              </div>
+              {% for course in courses %}
+                <div class="col-lg-4 col-md-6 col-12 mb-4">
+                  <div class="custom-block bg-white shadow-lg h-100 d-flex flex-column">
+                    <a href="{% url 'course_detail' course.slug %}" class="d-flex flex-column h-100">
+                      {% if course.image %}
+                        <img src="{{ course.image.url }}" class="custom-block-image img-fluid" alt="{{ course.title }}" />
+                      {% endif %}
+                      <div class="p-3 flex-grow-1 d-flex flex-column">
+                        <h5 class="mb-2">{{ course.title }}</h5>
+                        <p class="mb-2">
+                          <small class="text-muted">By {{ course.teacher.get_full_name|default:course.teacher.username }}</small>
+                        </p>
+                        <p class="mb-3 flex-grow-1">{{ course.short_description|truncatechars:80 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                          <span class="badge bg-success">{{ course.get_level_display }}</span>
+                          <span class="badge bg-primary">${{ course.price|floatformat:2 }}</span>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if not topics and not courses %}
+            <div class="row">
+              <div class="col-12">
+                <div class="alert alert-info text-center" role="alert">
+                  <h5>No results found</h5>
+                  <p class="mb-0">Try searching with different keywords</p>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="row mt-5">
+            <div class="col-12 text-center">
+              <a href="{% url 'home' %}" class="btn btn-secondary">← Back to All Courses</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    {% else %}
+      <section class="featured-section">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-4 col-12 mb-4 mb-lg-0">
+              <div class="custom-block bg-white shadow-lg">
+                {% if topics.first %}
+                  <a href="#section_2">
+                    <div class="d-flex">
+                      <div>
+                        <h5 class="mb-2">{{ topics.first.title }}</h5>
+                        <p class="mb-0">{{ topics.first.description|truncatechars:80 }}</p>
+                      </div>
+                      <span class="badge bg-design rounded-pill ms-auto">{{ topics.first.count }}</span>
+                    </div>
+                    {% if topics.first.image %}
+                      <img src="{{ topics.first.image.url }}" class="custom-block-image img-fluid" alt="{{ topics.first.title }}" />
+                    {% endif %}
+                  </a>
+                {% else %}
+                  <div class="d-flex">
+                    <div>
+                      <h5 class="mb-2">No Topics Yet</h5>
+                      <p class="mb-0">Topics will appear here once created in the admin panel.</p>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-12">
+              <div class="custom-block custom-block-overlay">
+                <div class="d-flex flex-column h-100">
+                  {% if courses.first %}
+                    {% if courses.first.image %}
+                      <img src="{{ courses.first.image.url }}" class="custom-block-image img-fluid" alt="{{ courses.first.title }}" />
+                    {% endif %}
+                    <div class="custom-block-overlay-text d-flex">
+                      <div>
+                        <h5 class="text-white mb-2">{{ courses.first.title }}</h5>
+                        <p class="text-white">{{ courses.first.description|truncatechars:150 }}</p>
+                        <a href="{% url 'course_detail' courses.first.slug %}" class="btn custom-btn mt-2 mt-lg-3">Learn More</a>
+                      </div>
+                      <span class="badge bg-primary rounded-pill ms-auto">${{ courses.first.price }}</span>
+                    </div>
+                  {% else %}
+                    <div class="custom-block-overlay-text d-flex">
+                      <div>
+                        <h5 class="text-white mb-2">Courses Coming Soon</h5>
+                        <p class="text-white">Course offerings will appear here as teachers add content.</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  <div class="social-share d-flex">
+                    <p class="text-white me-4">Share:</p>
+                    <ul class="social-icon">
+                      <li class="social-icon-item">
+                        <a href="#" class="social-icon-link bi-twitter"></a>
+                      </li>
+                      <li class="social-icon-item">
+                        <a href="#" class="social-icon-link bi-facebook"></a>
+                      </li>
+                      <li class="social-icon-item">
+                        <a href="#" class="social-icon-link bi-pinterest"></a>
+                      </li>
+                    </ul>
+                    <a href="#" class="custom-icon bi-bookmark ms-auto"></a>
+                  </div>
+                  <div class="section-overlay"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="explore-section section-padding" id="section_2">
+        <div class="container">
+          <div class="row">
+            <div class="col-12 text-center">
+              <h2 class="mb-4">Browse Topics</h2>
+            </div>
+          </div>
+        </div>
+
+        {% if categories %}
+          <div class="container-fluid">
+            <div class="row">
+              <ul class="nav nav-tabs" id="myTab" role="tablist">
+                {% for category in categories %}
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link {% if forloop.first %}active{% endif %}"
+                      id="{{ category.name|slugify }}-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#{{ category.name|slugify }}-tab-pane"
+                      type="button"
+                      role="tab"
+                      aria-controls="{{ category.name|slugify }}-tab-pane"
+                      aria-selected="{% if forloop.first %}
+                        
+                        true
+
+                      {% else %}
+                        
+                        false
+
+                      {% endif %}">
+                      {{ category.name }}
+                    </button>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+
+          <div class="container">
+            <div class="row">
+              <div class="col-12">
+                <div class="tab-content" id="myTabContent">
+                  {% for category in categories %}
+                    <div class="tab-pane fade {% if forloop.first %}show active{% endif %}" id="{{ category.name|slugify }}-tab-pane" role="tabpanel" aria-labelledby="{{ category.name|slugify }}-tab" tabindex="0">
+                      <div class="row">
+                        {% for topic in category.topics.all %}
+                          <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-0">
+                            <div class="custom-block bg-white shadow-lg">
+                              <a href="#section_2">
+                                <div class="d-flex">
+                                  <div>
+                                    <h5 class="mb-2">{{ topic.title }}</h5>
+                                    <p class="mb-0">{{ topic.description|truncatechars:100 }}</p>
+                                  </div>
+                                  <span class="badge bg-design rounded-pill ms-auto">{{ topic.count }}</span>
+                                </div>
+                                {% if topic.image %}
+                                  <img src="{{ topic.image.url }}" class="custom-block-image img-fluid" alt="{{ topic.title }}" />
+                                {% endif %}
+                              </a>
+                            </div>
+                          </div>
+                        {% empty %}
+                          <div class="col-12">
+                            <p class="text-center text-muted">No topics in this category.</p>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div class="container mt-5">
+            <div class="alert alert-info text-center" role="alert">
+              <h4 class="alert-heading">No Categories Available</h4>
+              <p class="mb-0">Please add categories and topics from the admin panel to populate this section.</p>
+            </div>
+          </div>
+        {% endif %}
+      </section>
+
+      {% if courses %}
+        <section class="section-padding bg-light">
+          <div class="container">
+            <div class="row mb-5">
+              <div class="col-12 text-center">
+                <h2 class="mb-3">Featured Courses</h2>
+                <p class="text-muted">Enroll in courses taught by experienced instructors</p>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              {% for course in courses|slice:':6' %}
+                <div class="col-lg-4 col-md-6 col-12">
+                  <div class="custom-block bg-white shadow-lg h-100 d-flex flex-column">
+                    <a href="{% url 'course_detail' course.slug %}" class="d-flex flex-column h-100">
+                      {% if course.image %}
+                        <img src="{{ course.image.url }}" class="custom-block-image img-fluid" alt="{{ course.title }}" />
+                      {% endif %}
+                      <div class="p-3 flex-grow-1 d-flex flex-column">
+                        <h5 class="mb-2">{{ course.title }}</h5>
+                        <p class="mb-2">
+                          <small class="text-muted">By {{ course.teacher.get_full_name|default:course.teacher.username }}</small>
+                        </p>
+                        <p class="mb-3 flex-grow-1">{{ course.short_description|truncatechars:80 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                          <span class="badge bg-success">{{ course.get_level_display }}</span>
+                          <span class="badge bg-primary">${{ course.price|floatformat:2 }}</span>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+
+            {% if courses|length > 6 %}
+              <div class="row mt-5">
+                <div class="col-12 text-center">
+                  <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">View All Courses</a>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </section>
+      {% endif %}
+    {% endif %}
+  </main>
+{% endblock %}

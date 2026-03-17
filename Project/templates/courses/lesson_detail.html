@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% block content %}
+<div class="container mt-5">
+  <h1>{{ lesson.title }}</h1>
+  <h3>{{ lesson.course.title }}</h3>
+
+  <div class="card">
+    <div class="card-body">{{ lesson.content|safe }}</div>
+  </div>
+
+  {% if quizzes %}
+  <h3 class="mt-4">Quizzes</h3>
+  <ul class="list-group">
+    {% for quiz in quizzes %}
+    <li class="list-group-item">Q: {{ quiz.question }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %} {% if assignments %}
+  <h3 class="mt-4">Assignments</h3>
+  <ul class="list-group">
+    {% for assignment in assignments %}
+    <li class="list-group-item">{{ assignment.title }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <a
+    href="{% url 'course_detail' lesson.course.slug %}"
+    class="btn btn-secondary mt-4"
+  >
+    Back to Course
+  </a>
+</div>
+{% endblock %}

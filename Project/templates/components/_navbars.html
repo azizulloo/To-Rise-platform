@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">
+      <i class="bi-back"></i>
+      <span>ToRise</span>
+    </a>
+
+    <div class="d-lg-none ms-auto me-4">
+      {% if user.is_authenticated %}
+        <div class="dropdown">
+          <a href="#" class="navbar-icon bi-person smoothscroll" data-bs-toggle="dropdown"></a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" href="{% url 'profile' %}">Profile</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+            </li>
+          </ul>
+        </div>
+      {% else %}
+        <a href="{% url 'login' %}" class="navbar-icon bi-person smoothscroll"></a>
+      {% endif %}
+    </div>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-lg-5 me-lg-auto">
+        <li class="nav-item">
+          <a class="nav-link click-scroll" href="{% url 'home' %}#section_1">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link click-scroll" href="{% url 'home' %}#section_2">Browse Topics</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link click-scroll" href="{% url 'home' %}#section_3">How it works</a>
+        </li>
+
+        {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+          </li>
+        {% endif %}
+      </ul>
+
+      <div class="d-none d-lg-block">
+        {% if user.is_authenticated %}
+          <div class="dropdown">
+            <a href="#" class="navbar-icon bi-person smoothscroll" data-bs-toggle="dropdown"></a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="{% url 'profile' %}">Profile</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+              </li>
+            </ul>
+          </div>
+        {% else %}
+          <a href="{% url 'login' %}" class="navbar-icon bi-person smoothscroll"></a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>

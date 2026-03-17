@@ -1,0 +1,45 @@
+{% extends "base.html" %} {% block content %}
+<div class="container mt-5">
+  <h1>{{ student.get_full_name }} - Progress</h1>
+
+  <h3>Enrolled Courses</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Course</th>
+        <th>Teacher</th>
+        <th>Progress</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for enrollment in enrollments %}
+      <tr>
+        <td>{{ enrollment.course.title }}</td>
+        <td>{{ enrollment.course.teacher.get_full_name }}</td>
+        <td>
+          <div class="progress">
+            <div class="progress-bar" style="width: {{ enrollment.progress }}%">
+              {{ enrollment.progress }}%
+            </div>
+          </div>
+        </td>
+        <td>
+          {% if enrollment.progress == 100 %}
+          <span class="badge bg-success">Completed</span>
+          {% elif enrollment.progress > 50 %}
+          <span class="badge bg-info">In Progress</span>
+          {% else %}
+          <span class="badge bg-warning">Just Started</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4">No courses enrolled.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

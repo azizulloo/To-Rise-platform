@@ -1,0 +1,212 @@
+================================================================================
+                    "TO RISE" - EXACT SETUP INSTRUCTIONS
+                         COPY-PASTE READY COMMANDS
+================================================================================
+
+IMPORTANT: Run these commands in PowerShell in the Project directory
+    C:\Users\Azizullo\Desktop\BMI\Project
+
+================================================================================
+STEP 1: BACKUP & CLEAN OLD DATABASE
+================================================================================
+
+Open PowerShell and run:
+
+    cd C:\Users\Azizullo\Desktop\BMI\Project
+    copy db.sqlite3 db.sqlite3.backup
+
+================================================================================
+STEP 2: DELETE OLD MIGRATION FILES (DEVELOPMENT ONLY)
+================================================================================
+
+    Remove-Item users\migrations\0001_initial.py -Force -ErrorAction SilentlyContinue
+    Remove-Item users\migrations\__pycache__ -Recurse -Force -ErrorAction SilentlyContinue
+    
+    Remove-Item courses\migrations\0001_initial.py -Force -ErrorAction SilentlyContinue
+    Remove-Item courses\migrations\0002_*.py -Force -ErrorAction SilentlyContinue
+    Remove-Item courses\migrations\0003_*.py -Force -ErrorAction SilentlyContinue
+    Remove-Item courses\migrations\0004_*.py -Force -ErrorAction SilentlyContinue
+    Remove-Item courses\migrations\0005_*.py -Force -ErrorAction SilentlyContinue
+    Remove-Item courses\migrations\0006_*.py -Force -ErrorAction SilentlyContinue
+    Remove-Item courses\migrations\0007_*.py -Force -ErrorAction SilentlyContinue
+    Remove-Item courses\migrations\0008_*.py -Force -ErrorAction SilentlyContinue
+    Remove-Item courses\migrations\__pycache__ -Recurse -Force -ErrorAction SilentlyContinue
+    
+    Remove-Item core\migrations\0001_initial.py -Force -ErrorAction SilentlyContinue
+    Remove-Item core\migrations\__pycache__ -Recurse -Force -ErrorAction SilentlyContinue
+
+================================================================================
+STEP 3: DELETE OLD DATABASE
+================================================================================
+
+    Remove-Item db.sqlite3 -Force -ErrorAction SilentlyContinue
+
+================================================================================
+STEP 4: CREATE FRESH MIGRATIONS
+================================================================================
+
+    python manage.py makemigrations users
+    python manage.py makemigrations courses
+    python manage.py makemigrations core
+
+   (You should see "1 migration created")
+
+================================================================================
+STEP 5: APPLY MIGRATIONS (CREATE TABLES)
+================================================================================
+
+    python manage.py migrate
+
+   (You should see "Operations to perform" and "Apply all migrations")
+
+================================================================================
+STEP 6: CREATE ADMIN USER
+================================================================================
+
+    python manage.py createsuperuser
+
+   Example:
+    Username: admin
+    Email: admin@example.com
+    Password: admin123
+    Password (again): admin123
+
+================================================================================
+STEP 7: POPULATE WITH TEST DATA (OPTIONAL but RECOMMENDED)
+================================================================================
+
+    python manage.py shell
+    
+    Then in the shell:
+    >>> exec(open('setup_test_data.py').read())
+    >>> exit()
+
+================================================================================
+STEP 8: RUN DEVELOPMENT SERVER
+================================================================================
+
+    python manage.py runserver
+
+   You should see:
+    Starting development server at http://127.0.0.1:8000/
+    Quit the server with CTRL-BREAK.
+
+================================================================================
+STEP 9: TEST IN BROWSER
+================================================================================
+
+Open browser and go to:
+
+1. Admin Panel:
+   http://127.0.0.1:8000/admin/
+   Login with admin credentials
+
+2. Login Page:
+   http://127.0.0.1:8000/auth/login/
+   
+   If you ran setup_test_data.py, use:
+   - Username: student1, Password: password123 (STUDENT)
+   - Username: teacher1, Password: password123 (TEACHER)
+   - Username: parent1, Password: password123 (PARENT)
+
+3. Dashboard (after login):
+   http://127.0.0.1:8000/courses/
+
+================================================================================
+WHAT SHOULD HAPPEN
+================================================================================
+
+✓ Student dashboard shows enrolled courses
+✓ Teacher dashboard shows created courses and student count
+✓ Parent dashboard shows linked children's progress
+✓ No E301 errors in terminal
+✓ Server runs without crashing
+
+================================================================================
+IF YOU GET ERRORS
+================================================================================
+
+Error: "No such table: users_user"
+→ Run: python manage.py migrate
+
+Error: "Relation does not exist"
+→ Delete db.sqlite3 and migrations, start from STEP 2
+
+Error: "AUTH_USER_MODEL not set"
+→ Check settings.py has: AUTH_USER_MODEL = 'users.User'
+
+Error: "Profile matching query does not exist"
+→ Run setup_test_data.py to create test users
+
+Error: "ModuleNotFoundError" for users or courses
+→ Check INSTALLED_APPS in settings.py has these apps
+
+================================================================================
+ALL COMMANDS IN ONE BLOCK (Copy all at once)
+================================================================================
+
+cd C:\Users\Azizullo\Desktop\BMI\Project
+copy db.sqlite3 db.sqlite3.backup
+Remove-Item db.sqlite3 -Force -ErrorAction SilentlyContinue
+python manage.py makemigrations users
+python manage.py makemigrations courses
+python manage.py makemigrations core
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+
+================================================================================
+TESTING WORKFLOW
+================================================================================
+
+1. Create superuser (admin)
+2. Go to admin panel (/admin/)
+3. Create test users manually or run setup_test_data.py
+4. Login with a student account
+5. Verify student dashboard loads
+6. Switch tabs and try teacher/parent accounts
+7. Verify role-based access works
+
+================================================================================
+KEY FILES YOU NEED
+================================================================================
+
+✓ users/models.py - Custom User with roles
+✓ users/admin.py - User admin interface  
+✓ users/views.py - Login/logout views
+✓ users/urls.py - User URL patterns
+✓ courses/models.py - Course models
+✓ courses/admin.py - Course admin interface
+✓ courses/views.py - Dashboard views with role-based filtering
+✓ courses/urls.py - Course URL patterns
+✓ myproject/settings.py - INSTALLED_APPS + AUTH_USER_MODEL
+✓ myproject/urls.py - Include user and course URLs
+✓ templates/base.html - Base template with navbar
+✓ templates/courses/dashboard.html - Role-based dashboard
+
+================================================================================
+URLS YOU CAN ACCESS
+================================================================================
+
+After server starts at http://127.0.0.1:8000/:
+
+/auth/login/                          - Login page
+/auth/profile/                        - User profile
+/auth/logout/                         - Logout
+
+/courses/                             - Dashboard (role-based)
+/courses/course/[slug]/               - Course detail
+/courses/lesson/[id]/                 - Lesson view
+/courses/course/[slug]/students/      - Teacher's students
+/courses/student/[id]/progress/       - Student progress
+
+/admin/                               - Admin panel
+/admin/users/user/                    - Manage users
+/admin/users/profile/                 - Manage roles
+/admin/courses/course/                - Manage courses
+
+================================================================================
+YOU ARE READY! 
+Just follow STEP 1-8 and the system will work.
+NO MORE ERRORS, NO MORE BROKEN SETUP.
+================================================================================
