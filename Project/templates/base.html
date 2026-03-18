@@ -18,9 +18,13 @@
     {% include 'components/_navbars.html' %}
 
     {% block content %}
+
     {% endblock %}
 
-    {% include 'components/_headers.html' %}
+    {% if request.path == '/' %}
+      {% include 'components/_headers.html' %}
+    {% endif %}
+
     {% include 'components/_footers.html' %}
     {% include 'components/_scripts.html' %}
   </body>

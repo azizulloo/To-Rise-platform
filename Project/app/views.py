@@ -43,3 +43,5 @@ def home(request):
         'search_performed': search_performed,
     }
     return render(request, 'app/index.html', context)
+
+

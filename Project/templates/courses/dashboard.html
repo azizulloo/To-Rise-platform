@@ -1,177 +1,189 @@
 {% extends "base.html" %} {% block content %}
-<div class="container mt-5">
-  {% if role == 'student' %}
-  <h1>Student Dashboard</h1>
-  <div class="row mb-4">
-    <div class="col-md-3">
-      <div class="card">
-        <div class="card-body text-center">
-          <h3>{{ stats.total_courses }}</h3>
-          <p>Total Courses</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card">
-        <div class="card-body text-center">
-          <h3>{{ stats.completed_courses }}</h3>
-          <p>Completed</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card">
-        <div class="card-body text-center">
-          <h3>{{ stats.in_progress }}</h3>
-          <p>In Progress</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card">
-        <div class="card-body text-center">
-          <h3>{{ stats.avg_progress|floatformat:0 }}%</h3>
-          <p>Average Progress</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<main class="inner-page">
+  <div class="container">
+    {% if role == 'student' %}
+    <h1 class="mb-4">Student Dashboard</h1>
 
-  <h2>My Courses</h2>
-  <div class="row">
-    {% for enrollment in enrollments %}
-    <div class="col-md-6 mb-4">
-      <div class="card">
-        <div class="card-body">
-          <h5 class="card-title">{{ enrollment.course.title }}</h5>
-          <p class="card-text">{{ enrollment.course.short_description }}</p>
-          <div class="progress mb-3">
-            <div class="progress-bar" style="width: {{ enrollment.progress }}%">
-              {{ enrollment.progress }}%
-            </div>
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <h3>{{ stats.total_courses }}</h3>
+            <p class="mb-0">Total Courses</p>
           </div>
-          <p class="text-muted">
-            <small
-              >Teacher: {{ enrollment.course.teacher.get_full_name }}</small
-            >
-          </p>
-          <a
-            href="{% url 'course_detail' enrollment.course.slug %}"
-            class="btn btn-primary btn-sm"
-          >
-            Continue Learning
-          </a>
         </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <h3>{{ stats.completed_courses }}</h3>
+            <p class="mb-0">Completed</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <h3>{{ stats.in_progress }}</h3>
+            <p class="mb-0">In Progress</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <h3>{{ stats.avg_progress|floatformat:0 }}%</h3>
+            <p class="mb-0">Average Progress</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="mb-3">My Courses</h2>
+    <div class="row">
+      {% for enrollment in enrollments %}
+      <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ enrollment.course.title }}</h5>
+            <p class="card-text">{{ enrollment.course.short_description }}</p>
+            <div class="progress mb-3">
+              <div
+                class="progress-bar"
+                style="width: {{ enrollment.progress }}%;"
+              >
+                {{ enrollment.progress }}%
+              </div>
+            </div>
+            <p class="text-muted">
+              <small
+                >Teacher: {{ enrollment.course.teacher.get_full_name }}</small
+              >
+            </p>
+            <a
+              href="{% url 'course_detail' enrollment.course.slug %}"
+              class="btn btn-primary btn-sm"
+            >
+              Continue Learning
+            </a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          No courses enrolled yet. <a href="/courses/">Browse courses</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% elif role == 'teacher' %}
+    <h1 class="mb-4">Teacher Dashboard</h1>
+
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <h3>{{ stats.total_courses }}</h3>
+            <p class="mb-0">My Courses</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <h3>{{ stats.total_students }}</h3>
+            <p class="mb-0">Total Students</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <h3>{{ stats.pending_grades }}</h3>
+            <p class="mb-0">Pending Submissions to Grade</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="mb-3">My Courses</h2>
+    {% for course in courses %}
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ course.title }}</h5>
+        <p class="card-text">
+          <strong>Students:</strong> {{ course.student_count }} |
+          <strong>Level:</strong> {{ course.get_level_display }}
+        </p>
+        <a
+          href="{% url 'course_detail' course.slug %}"
+          class="btn btn-primary btn-sm"
+          >View</a
+        >
+        <a
+          href="{% url 'course_students' course.slug %}"
+          class="btn btn-secondary btn-sm"
+          >Students</a
+        >
       </div>
     </div>
     {% empty %}
-    <div class="alert alert-info">
-      No courses enrolled yet. <a href="/courses/">Browse courses</a>
-    </div>
-    {% endfor %}
-  </div>
+    <div class="alert alert-info">No courses created yet.</div>
+    {% endfor %} {% elif role == 'parent' %}
+    <h1 class="mb-4">Parent Dashboard - Monitor Children</h1>
 
-  {% elif role == 'teacher' %}
-  <h1>Teacher Dashboard</h1>
-  <div class="row mb-4">
-    <div class="col-md-3">
-      <div class="card">
-        <div class="card-body text-center">
-          <h3>{{ stats.total_courses }}</h3>
-          <p>My Courses</p>
-        </div>
+    {% for child_data in children_data %}
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-header">
+        <h5 class="mb-0">
+          {{ child_data.link.student.get_full_name }} ({{
+          child_data.link.relationship }})
+        </h5>
       </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card">
-        <div class="card-body text-center">
-          <h3>{{ stats.total_students }}</h3>
-          <p>Total Students</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-6">
-      <div class="card">
-        <div class="card-body text-center">
-          <h3>{{ stats.pending_grades }}</h3>
-          <p>Pending Submissions to Grade</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <h2>My Courses</h2>
-  {% for course in courses %}
-  <div class="card mb-3">
-    <div class="card-body">
-      <h5 class="card-title">{{ course.title }}</h5>
-      <p class="card-text">
-        <strong>Students:</strong> {{ course.student_count }} |
-        <strong>Level:</strong> {{ course.get_level_display }}
-      </p>
-      <a
-        href="{% url 'course_detail' course.slug %}"
-        class="btn btn-primary btn-sm"
-        >View</a
-      >
-      <a
-        href="{% url 'course_students' course.slug %}"
-        class="btn btn-secondary btn-sm"
-        >Students</a
-      >
-    </div>
-  </div>
-  {% empty %}
-  <div class="alert alert-info">No courses created yet.</div>
-  {% endfor %} {% elif role == 'parent' %}
-  <h1>Parent Dashboard - Monitor Children</h1>
-
-  {% for child_data in children_data %}
-  <div class="card mb-4">
-    <div class="card-header">
-      <h5>
-        {{ child_data.link.student.get_full_name }} ({{
-        child_data.link.relationship }})
-      </h5>
-    </div>
-    <div class="card-body">
-      <div class="row mb-3">
-        <div class="col-md-4">
-          <strong>Courses:</strong> {{ child_data.enrollments.count }}
-        </div>
-        <div class="col-md-4">
-          <strong>Avg Progress:</strong> {{
-          child_data.avg_progress|floatformat:0 }}%
-        </div>
-        <div class="col-md-4">
-          <strong>Pending Work:</strong> {{ child_data.pending_work }}
-        </div>
-      </div>
-
-      <h6>Courses</h6>
-      <ul class="list-unstyled">
-        {% for enrollment in child_data.enrollments %}
-        <li class="mb-2">
-          <strong>{{ enrollment.course.title }}</strong>
-          <div class="progress" style="height: 20px">
-            <div class="progress-bar" style="width: {{ enrollment.progress }}%">
-              {{ enrollment.progress }}%
-            </div>
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <strong>Courses:</strong> {{ child_data.enrollments.count }}
           </div>
-        </li>
-        {% endfor %}
-      </ul>
+          <div class="col-md-4">
+            <strong>Avg Progress:</strong> {{
+            child_data.avg_progress|floatformat:0 }}%
+          </div>
+          <div class="col-md-4">
+            <strong>Pending Work:</strong> {{ child_data.pending_work }}
+          </div>
+        </div>
 
-      <a
-        href="{% url 'student_progress' child_data.link.student.id %}"
-        class="btn btn-primary btn-sm"
-      >
-        View Details
-      </a>
+        <h6>Courses</h6>
+        <ul class="list-unstyled">
+          {% for enrollment in child_data.enrollments %}
+          <li class="mb-2">
+            <strong>{{ enrollment.course.title }}</strong>
+            <div class="progress" style="height: 20px">
+              <div
+                class="progress-bar"
+                style="width: {{ enrollment.progress }}%;"
+              >
+                {{ enrollment.progress }}%
+              </div>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <a
+          href="{% url 'student_progress' child_data.link.student.id %}"
+          class="btn btn-primary btn-sm"
+        >
+          View Details
+        </a>
+      </div>
     </div>
+    {% empty %}
+    <div class="alert alert-info">No children linked to your account.</div>
+    {% endfor %} {% endif %}
   </div>
-  {% empty %}
-  <div class="alert alert-info">No children linked to your account.</div>
-  {% endfor %} {% endif %}
-</div>
+</main>
 {% endblock %}

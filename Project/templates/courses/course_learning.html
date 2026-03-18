@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <main class="learn-page">
+    <div class="container-fluid">
+      <div class="row g-0">
+        <div class="col-lg-8">
+          <div class="learn-video-area p-3 p-lg-4">
+            <div class="mb-3">
+              <a href="{% url 'course_detail' course.slug %}" class="btn btn-sm btn-outline-secondary mb-3">← Back to Course</a>
+              <h3 class="fw-bold mb-2">{{ course.title }}</h3>
+              {% if current_lesson %}
+                <p class="text-muted mb-0">{{ current_lesson.title }}</p>
+              {% endif %}
+            </div>
+
+            <div class="video-box shadow-sm">
+              {% if current_lesson and current_lesson.content_type == 'video' and current_lesson.video_url %}
+                <iframe width="100%" height="500" src="{{ current_lesson.video_url }}" title="{{ current_lesson.title }}" frameborder="0" allowfullscreen></iframe>
+              {% elif current_lesson %}
+                <div class="p-5 text-center bg-light">
+                  <h4>{{ current_lesson.title }}</h4>
+                  <p class="text-muted mb-0">This lesson does not have a video preview.</p>
+                </div>
+              {% else %}
+                <div class="p-5 text-center bg-light">
+                  <h4>No lesson selected</h4>
+                  <p class="text-muted mb-0">This course does not have lessons yet.</p>
+                </div>
+              {% endif %}
+            </div>
+
+            {% if current_lesson %}
+              <div class="card border-0 shadow-sm mt-4">
+                <div class="card-body">
+                  <h5 class="mb-3">Lesson Content</h5>
+                  <p class="mb-0">
+                    {% firstof current_lesson.content current_lesson.description 'No additional lesson content.' %}
+                  </p>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="lesson-sidebar p-3 p-lg-4">
+            {% if enrollment %}
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                  <h5 class="mb-3">Your Progress</h5>
+                  <div class="progress mb-2">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ enrollment.progress }}%;" aria-valuenow="{{ enrollment.progress }}" aria-valuemin="0" aria-valuemax="100">{{ enrollment.progress }}%</div>
+                  </div>
+                  <small class="text-muted">Keep going, you are making progress.</small>
+                </div>
+              </div>
+            {% endif %}
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h5 class="mb-3">Course Lessons</h5>
+
+                {% if lessons %}
+                  <div class="list-group lesson-list">
+                    {% for lesson in lessons %}
+                      <a href="{% url 'learn_course_lesson' course.slug lesson.id %}" class="list-group-item list-group-item-action {% if current_lesson and lesson.id == current_lesson.id %}active{% endif %}">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <div class="fw-semibold">
+                            {% if lesson.content_type == 'video' %}
+                              <i class="bi bi-play-circle me-2"></i>
+                            {% elif lesson.content_type == 'file' %}
+                              <i class="bi bi-file-earmark-pdf me-2"></i>
+                            {% else %}
+                              <i class="bi bi-file-text me-2"></i>
+                            {% endif %}
+                            {{ lesson.title }}
+                          </div>
+                          <i class="bi bi-chevron-right"></i>
+                        </div>
+                      </a>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <div class="alert alert-info mb-0">No lessons available yet.</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock %}

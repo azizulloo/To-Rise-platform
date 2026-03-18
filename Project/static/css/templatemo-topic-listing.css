@@ -1,60 +1,64 @@
 /*
 
 TemplateMo 590 topic listing
-
 https://templatemo.com/tm-590-topic-listing
 
 */
 
 /*---------------------------------------
-  CUSTOM PROPERTIES ( VARIABLES )             
+  CUSTOM PROPERTIES ( VARIABLES )
 -----------------------------------------*/
 :root {
-  --white-color:                  #ffffff;
-  --primary-color:                #13547a;
-  --secondary-color:              #80d0c7;
-  --section-bg-color:             #f0f8ff;
-  --custom-btn-bg-color:          #80d0c7;
-  --custom-btn-bg-hover-color:    #13547a;
-  --dark-color:                   #000000;
-  --p-color:                      #717275;
-  --border-color:                 #7fffd4;
-  --link-hover-color:             #13547a;
+  --white-color: #ffffff;
+  --primary-color: #13547a;
+  --secondary-color: #80d0c7;
+  --section-bg-color: #f0f8ff;
+  --custom-btn-bg-color: #80d0c7;
+  --custom-btn-bg-hover-color: #13547a;
+  --dark-color: #000000;
+  --p-color: #717275;
+  --border-color: #7fffd4;
+  --link-hover-color: #13547a;
 
-  --body-font-family:             'Open Sans', sans-serif;
-  --title-font-family:            'Montserrat', sans-serif;
+  --body-font-family: 'Open Sans', sans-serif;
+  --title-font-family: 'Montserrat', sans-serif;
 
-  --h1-font-size:                 58px;
-  --h2-font-size:                 46px;
-  --h3-font-size:                 32px;
-  --h4-font-size:                 28px;
-  --h5-font-size:                 24px;
-  --h6-font-size:                 22px;
-  --p-font-size:                  20px;
-  --menu-font-size:               14px;
-  --btn-font-size:                18px;
-  --copyright-font-size:          16px;
+  --h1-font-size: 58px;
+  --h2-font-size: 46px;
+  --h3-font-size: 32px;
+  --h4-font-size: 28px;
+  --h5-font-size: 24px;
+  --h6-font-size: 22px;
+  --p-font-size: 20px;
+  --menu-font-size: 14px;
+  --btn-font-size: 18px;
+  --copyright-font-size: 16px;
 
-  --border-radius-large:          100px;
-  --border-radius-medium:         20px;
-  --border-radius-small:          10px;
+  --border-radius-large: 100px;
+  --border-radius-medium: 20px;
+  --border-radius-small: 10px;
 
-  --font-weight-normal:           400;
-  --font-weight-medium:           500;
-  --font-weight-semibold:         600;
-  --font-weight-bold:             700;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
   background-color: var(--white-color);
-  font-family: var(--body-font-family); 
+  font-family: var(--body-font-family);
 }
 
 
 /*---------------------------------------
-  TYPOGRAPHY               
+  TYPOGRAPHY
 -----------------------------------------*/
-
 h2,
 h3,
 h4,
@@ -69,7 +73,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--title-font-family); 
+  font-family: var(--title-font-family);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -112,7 +116,7 @@ ul li {
   font-weight: var(--font-weight-normal);
 }
 
-a, 
+a,
 button {
   touch-action: manipulation;
   transition: all 0.3s;
@@ -135,7 +139,7 @@ strong {
 
 
 /*---------------------------------------
-  SECTION               
+  SECTION
 -----------------------------------------*/
 .section-padding {
   padding-top: 100px;
@@ -189,9 +193,9 @@ strong {
   margin-right: 20px;
 }
 
-.nav-tabs .nav-item.show .nav-link, 
+.nav-tabs .nav-item.show .nav-link,
 .nav-tabs .nav-link.active,
-.nav-tabs .nav-link:focus, 
+.nav-tabs .nav-link:focus,
 .nav-tabs .nav-link:hover {
   border-bottom-color: var(--primary-color);
   color: var(--primary-color);
@@ -199,7 +203,7 @@ strong {
 
 
 /*---------------------------------------
-  CUSTOM ICON COLOR               
+  CUSTOM ICON COLOR
 -----------------------------------------*/
 .custom-icon {
   color: var(--secondary-color);
@@ -207,7 +211,7 @@ strong {
 
 
 /*---------------------------------------
-  CUSTOM BUTTON               
+  CUSTOM BUTTON
 -----------------------------------------*/
 .custom-btn {
   background: var(--custom-btn-bg-color);
@@ -245,7 +249,7 @@ strong {
 
 
 /*---------------------------------------
-  SITE HEADER              
+  SITE HEADER
 -----------------------------------------*/
 .site-header {
   background-image: linear-gradient(15deg, #13547a 0%, #80d0c7 100%);
@@ -257,7 +261,7 @@ strong {
   height: 100%;
 }
 
-.breadcrumb-item+.breadcrumb-item::before,
+.breadcrumb-item + .breadcrumb-item::before,
 .breadcrumb-item a:hover,
 .breadcrumb-item.active {
   color: var(--white-color);
@@ -274,13 +278,14 @@ strong {
 
 
 /*---------------------------------------
-  NAVIGATION              
+  NAVIGATION
 -----------------------------------------*/
 .sticky-wrapper {
-  position: absolute;
+  position: fixed;
   top: 0;
   right: 0;
   left: 0;
+  z-index: 1000;
 }
 
 .sticky-wrapper.is-sticky .navbar {
@@ -289,8 +294,10 @@ strong {
 
 .navbar {
   background: transparent;
-  border-bottom: 1px solid rgba(128, 208, 199, 0.35);
-  z-index: 9;
+  border-bottom: none;
+  z-index: 1000;
+  width: 100%;
+  margin-bottom: 0;
 }
 
 .navbar-brand,
@@ -313,7 +320,7 @@ strong {
 .navbar-nav .nav-link {
   display: inline-block;
   color: var(--white-color);
-  font-family: var(--title-font-family); 
+  font-family: var(--title-font-family);
   font-size: var(--menu-font-size);
   font-weight: var(--font-weight-medium);
   text-transform: uppercase;
@@ -323,14 +330,14 @@ strong {
   padding-bottom: 15px;
 }
 
-.navbar-nav .nav-link.active, 
+.navbar-nav .nav-link.active,
 .navbar-nav .nav-link:hover {
   color: var(--primary-color);
 }
 
 .navbar .dropdown-menu {
   background: var(--white-color);
-  box-shadow: 0 1rem 3rem rgba(0,0,0,.175);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175);
   border: 0;
   display: inherit;
   opacity: 0;
@@ -355,8 +362,8 @@ strong {
 
 .navbar .dropdown-item {
   display: inline-block;
-  color: var(--p-bg-color);
-  font-family: var(--title-font-family); 
+  color: var(--p-color);
+  font-family: var(--title-font-family);
   font-size: var(--menu-font-size);
   font-weight: var(--font-weight-medium);
   text-transform: uppercase;
@@ -364,9 +371,9 @@ strong {
   position: relative;
 }
 
-.navbar .dropdown-item.active, 
+.navbar .dropdown-item.active,
 .navbar .dropdown-item:active,
-.navbar .dropdown-item:focus, 
+.navbar .dropdown-item:focus,
 .navbar .dropdown-item:hover {
   background: transparent;
   color: var(--primary-color);
@@ -436,9 +443,7 @@ strong {
 
 .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon:before,
 .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon:after {
-  transition: top 300ms 50ms ease, -webkit-transform 300ms 350ms ease;
   transition: top 300ms 50ms ease, transform 300ms 350ms ease;
-  transition: top 300ms 50ms ease, transform 300ms 350ms ease, -webkit-transform 300ms 350ms ease;
   top: 0;
 }
 
@@ -461,9 +466,7 @@ strong {
 
 .navbar-toggler .navbar-toggler-icon:before,
 .navbar-toggler .navbar-toggler-icon:after {
-  transition: top 300ms 350ms ease, -webkit-transform 300ms 50ms ease;
   transition: top 300ms 350ms ease, transform 300ms 50ms ease;
-  transition: top 300ms 350ms ease, transform 300ms 50ms ease, -webkit-transform 300ms 50ms ease;
   position: absolute;
   right: 0;
   left: 0;
@@ -483,7 +486,7 @@ strong {
 
 
 /*---------------------------------------
-  HERO        
+  HERO
 -----------------------------------------*/
 .hero-section {
   background-image: linear-gradient(15deg, #13547a 0%, #80d0c7 100%);
@@ -491,6 +494,7 @@ strong {
   overflow: hidden;
   padding-top: 150px;
   padding-bottom: 150px;
+  margin-top: 0;
 }
 
 .hero-section .input-group {
@@ -521,7 +525,7 @@ strong {
 
 
 /*---------------------------------------
-  TOPICS              
+  TOPICS
 -----------------------------------------*/
 .featured-section {
   background-color: var(--secondary-color);
@@ -641,7 +645,7 @@ strong {
 
 
 /*---------------------------------------
-  TOPICS               
+  TOPICS DETAIL
 -----------------------------------------*/
 .topics-detail-block {
   border-radius: var(--border-radius-medium);
@@ -684,7 +688,7 @@ blockquote {
 
 
 /*---------------------------------------
-  PAGINATION              
+  PAGINATION
 -----------------------------------------*/
 .pagination {
   margin-top: 40px;
@@ -716,21 +720,27 @@ blockquote {
   border-radius: var(--border-radius-small);
 }
 
-.active>.page-link, .page-link.active {
+.active > .page-link,
+.page-link.active {
   background-color: var(--secondary-color);
   border-color: var(--secondary-color);
 }
 
 
 /*---------------------------------------
-  TIMELINE              
+  TIMELINE
 -----------------------------------------*/
 .timeline-section {
-  background-image: url('../images/colleagues-working-cozy-office-medium-shot.jpg');
+  background: linear-gradient(15deg, #13547a 0%, #80d0c7 100%);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
   position: relative;
+}
+
+.timeline-section .container {
+  position: relative;
+  z-index: 2;
 }
 
 .timeline-container .vertical-scrollable-timeline {
@@ -760,7 +770,7 @@ blockquote {
 
 .timeline-container .vertical-scrollable-timeline li {
   position: relative;
-  padding: 20px 0px 65px 145px;
+  padding: 20px 0 65px 145px;
 }
 
 .timeline-container .vertical-scrollable-timeline li:last-child {
@@ -827,7 +837,7 @@ blockquote {
 
 
 /*---------------------------------------
-  FAQs              
+  FAQs
 -----------------------------------------*/
 .faq-section .accordion-item {
   border: 0;
@@ -854,8 +864,9 @@ blockquote {
   line-height: 40px;
 }
 
+
 /*---------------------------------------
-  NEWSLETTER               
+  NEWSLETTER
 -----------------------------------------*/
 .newsletter-image {
   border-radius: var(--border-radius-medium);
@@ -863,20 +874,20 @@ blockquote {
 
 
 /*---------------------------------------
-  CONTACT               
+  CONTACT
 -----------------------------------------*/
 .google-map {
   border-radius: var(--border-radius-medium);
 }
 
-.contact-form .form-floating>textarea {
+.contact-form .form-floating > textarea {
   border-radius: var(--border-radius-medium);
   height: 150px;
 }
 
 
 /*---------------------------------------
-  SUBSCRIBE FORM               
+  SUBSCRIBE FORM
 -----------------------------------------*/
 .subscribe-form-wrap {
   padding: 50px;
@@ -888,7 +899,7 @@ blockquote {
 
 
 /*---------------------------------------
-  CUSTOM FORM               
+  CUSTOM FORM
 -----------------------------------------*/
 .custom-form .form-control {
   border-radius: var(--border-radius-large);
@@ -900,7 +911,7 @@ blockquote {
   outline: none;
 }
 
-.form-floating>label {
+.form-floating > label {
   padding-left: 20px;
 }
 
@@ -924,7 +935,7 @@ blockquote {
 
 
 /*---------------------------------------
-  SITE FOOTER              
+  SITE FOOTER
 -----------------------------------------*/
 .site-footer {
   border-bottom: 10px solid var(--secondary-color);
@@ -945,7 +956,7 @@ blockquote {
 }
 
 .site-footer-title {
-  color: var(--primary-color); 
+  color: var(--primary-color);
 }
 
 .site-footer .dropdown-menu {
@@ -1005,7 +1016,7 @@ blockquote {
 
 
 /*---------------------------------------
-  SOCIAL ICON               
+  SOCIAL ICON
 -----------------------------------------*/
 .social-icon {
   margin: 0;
@@ -1039,7 +1050,72 @@ blockquote {
 
 
 /*---------------------------------------
-  RESPONSIVE STYLES               
+  PROJECT CUSTOM PAGES
+-----------------------------------------*/
+.inner-page {
+  padding-top: 120px;
+  padding-bottom: 60px;
+}
+
+.course-detail-page {
+  padding-top: 120px;
+  padding-bottom: 60px;
+}
+
+.course-sidebar {
+  position: sticky;
+  top: 110px;
+}
+
+.learn-page {
+  padding-top: 90px;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.learn-video-area {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.video-box {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #000;
+}
+
+.video-box iframe {
+  display: block;
+  width: 100%;
+  min-height: 500px;
+}
+
+.lesson-sidebar {
+  min-height: 100vh;
+  background: #f8f9fa;
+  border-left: 1px solid #e9ecef;
+}
+
+.lesson-list .list-group-item {
+  border: 0;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  padding: 14px 16px;
+}
+
+.lesson-list .list-group-item.active {
+  background-color: #13547a;
+  border-color: #13547a;
+  color: #fff;
+}
+
+.lesson-list .list-group-item.active i {
+  color: #fff;
+}
+
+
+/*---------------------------------------
+  RESPONSIVE STYLES
 -----------------------------------------*/
 @media screen and (max-width: 991px) {
   h1 {
@@ -1070,7 +1146,7 @@ blockquote {
     padding-top: 50px;
     padding-bottom: 50px;
   }
-  
+
   .navbar {
     background-color: var(--secondary-color);
   }
@@ -1129,6 +1205,25 @@ blockquote {
     padding-top: 30px;
     padding-bottom: 0;
   }
+
+  .inner-page,
+  .course-detail-page {
+    padding-top: 100px;
+  }
+
+  .learn-page {
+    padding-top: 80px;
+  }
+
+  .course-sidebar {
+    position: static;
+    top: auto;
+  }
+
+  .lesson-sidebar {
+    min-height: auto;
+    border-left: none;
+  }
 }
 
 @media screen and (max-width: 480px) {
@@ -1151,15 +1246,18 @@ blockquote {
   h5 {
     font-size: 20px;
   }
+
+  .inner-page,
+  .course-detail-page {
+    padding-top: 90px;
+  }
+
+  .learn-page {
+    padding-top: 75px;
+  }
 }
 
-
-.timeline-section {
-  background: linear-gradient(15deg, #13547a 0%, #80d0c7 100%);
-  position: relative;
-}
-
-.timeline-section .container {
-  position: relative;
-  z-index: 2;
+.inner-page {
+  padding-top: 120px;
+  padding-bottom: 60px;
 }
